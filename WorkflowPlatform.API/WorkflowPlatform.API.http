@@ -1,0 +1,6 @@
+@WorkflowPlatform.API_HostAddress = http://localhost:5031
+
+GET {{WorkflowPlatform.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

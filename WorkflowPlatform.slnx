@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="WorkflowPlatform.API/WorkflowPlatform.API.csproj" />
+  <Project Path="WorkflowPlatform.Application/WorkflowPlatform.Application.csproj" />
+  <Project Path="WorkflowPlatform.Domain/WorkflowPlatform.Domain.csproj" />
+  <Project Path="WorkflowPlatform.Infrastructure/WorkflowPlatform.Infrastructure.csproj" />
+</Solution>
