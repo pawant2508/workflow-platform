@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+postgres:
+  image: postgres
+  container_name: workflow-postgres
+  environment:
+    POSTGRES_USER: admin
+    POSTGRES_PASSWORD: admin123
+    POSTGRES_DB: workflowdb
+  ports:
+    - "5432:5432"
+  volumes:
+    - postgres-data:/var/lib/postgresql/data
+
+api:
+    build: .
+    container_name: workflow-api
+    depends_on:
+    - postgres
+    environment:
+        ASPNETCORE_ENVIRONMENT: Development
+        ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=workflowdb;Username=admin;Password=admin123
+    ports:
+        - "5000:8080"
+
+volumes:
+  - postgres-data:/var/lib/postgresql/data

@@ -11,10 +11,16 @@ namespace WorkflowPlatform.Infrastructure.Persistence
 
         public ITaskRepository Tasks { get; }
 
-        public UnitOfWork(AppDbContext context, ITaskRepository taskRepository)
+        public IUserRepository Users { get; }
+
+        public UnitOfWork(
+            AppDbContext context,
+            ITaskRepository taskRepository,
+            IUserRepository userRepository)
         {
             _context = context;
             Tasks = taskRepository;
+            Users = userRepository;
         }
 
         public Task<int> SaveChangesAsync()
