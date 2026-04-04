@@ -45,6 +45,7 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 //app.UseHttpsRedirection();
+app.Urls.Add("http://0.0.0.0:8080");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
